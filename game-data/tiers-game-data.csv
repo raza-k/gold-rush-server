@@ -1,0 +1,8 @@
+id,name,xp_min,xp_max,xp_per_win,levels,image
+1,common,1,100,5,10,tiers/common_v2.png
+2,uncommon,101,400,5,10,tiers/uncommon_v2.png
+3,rare,401,1500,10,10,tiers/rare_v2.png
+4,legendary,1501,6000,15,10,tiers/legendary_v2.png
+5,hero,6001,16000,20,20,tiers/hero_v3.png
+6,myth,16001,66000,22,50,tiers/myth_v3.png
+7,god,66001,166000,25,100,tiers/god_v2.png

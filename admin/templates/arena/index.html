@@ -1,0 +1,109 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Arena Record for Character #{{arenaRecord.character_id}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.detail', {'id': arenaRecord.character_id}) }}"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="bg-white shadow-md p-6">
+        <form class="w-full max-w-md" method="post">
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="season-id">
+                        Season ID
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-grey-lighter focus:border-grey" id="season-id" name="season" type="text" placeholder="Season ID" value="{{ arenaRecord.season_id }}" readonly>
+                </div>
+                <div class="w-full md:w-1/3 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="arena-id">
+                        Arena ID
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="arena-id" name="arena" type="text" placeholder="Arena ID" value="{{arenaRecord.arena_id}}">
+                </div>
+                <div class="w-full md:w-1/3 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="arena-max-id">
+                        Arena Max ID
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="arena-max-id" name="arenaMax" type="text" placeholder="Arena Max ID" value="{{arenaRecord.arena_max_id}}">
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/3 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="wins">
+                        Wins
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="wins" name="wins" type="text" placeholder="Wins" value="{{arenaRecord.wins}}">
+                </div>
+                <div class="w-full md:w-1/3 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="losses">
+                        Losses
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="losses" name="losses" type="text" placeholder="Losses" value="{{arenaRecord.losses}}">
+                </div>
+                <div class="w-full md:w-1/3 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="ties">
+                        Ties
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="ties" name="ties" type="text" placeholder="Ties" value="{{arenaRecord.ties}}">
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="trophies">
+                        Trophies
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-grey-lighter focus:border-grey" id="trophies" name="trophies" type="text" placeholder="Trophies" value="{{ arenaRecord.trophies }}">
+                </div>
+                <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="position">
+                        Position
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-grey-lighter focus:border-grey" id="position" name="position" type="text" placeholder="Position" value="{{ arenaRecord.position }}">
+                </div>
+                <div class="w-full md:w-1/3 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="streak">
+                        Streak
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="streak" name="streak" type="text" placeholder="Streak" value="{{arenaRecord.streak}}">
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="created-on">
+                        Created On
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="created-on" type="text" placeholder="Created On" value="{{ arenaRecord.created_at|date('m/d/Y H:i:s') }}" readonly>
+                </div>
+                <div class="w-full md:w-1/2 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="last-updated">
+                        Last Updated
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="last-updated" type="text" placeholder="Updated At" value="{{arenaRecord.updated_at|date('m/d/Y H:i:s')}}" readonly>
+                </div>
+            </div>
+            <div class="flex flex-wrap  -mx-3 mb-6">
+                <div class="w-full px-3 mb-1 md:mb-0">
+                    <button class="bg-blue hover:bg-blue-dark text-white font-bold py-2 px-4 rounded" type="submit">Save</button>
+                    <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.detail', {'id': arenaRecord.character_id}) }}">Back</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+  <span class="text-4xl">Game Data // {{type | capitalize}}</span>
+</a>
+{% endblock %}  
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    <nav class="flex items-center justify-between flex-wrap mb-2">
+        <ul class="list-reset flex">
+            <li class="mr-3">
+                <a  class="inline-block text-sm px-4 py-2 leading-none border font-bold rounded text-white bg-blue hover:bg-blue-darker border-blue no-underline shadow-md" 
+                    href="{{ path_for('game-data.detail', {'type':type, 'action':'reload'}) }}">
+                    <i class="fas fa-sync-alt"></i> Reload
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 mb-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div>
+        <table class="text-left w-full rounded">
+            <thead class="bg-grey">
+                <tr class="text-grey-darkest">
+                    {% for field in fields %}
+                    <th class="p-2">{{field|upper}}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in data %}
+            <tr class="bg-grey-lighter hover:bg-grey-lightest">
+                {% for field in fields %}
+                    {% if attribute(row, field) matches '/\.png$/' %}
+                <td class="p-2 border-b black"><a class="no-underline hover:no-underline text-black" href="{{ assetBaseUrl }}{{ attribute(row, field) }}">{{ attribute(row, field) }}</a></td>
+                    {% else %}
+                        <td class="p-2 border-b">{{ attribute(row, field) }}</td>
+                    {% endif %}
+                {% endfor %}
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No data found for {{ type }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

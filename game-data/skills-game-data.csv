@@ -1,0 +1,56 @@
+id,card_id,is_visible,applicable,tier,name,handler,timeout,image,description
+1,0,0,all,1,No-Op,NullSkill,0,NULL,
+1011,101,1,enemy,1,Lightening Strike,BossBasicSkill,20,skills/light/v2/LighteningStrike.png,An electrical shock that inflicts damage to attack power
+1012,101,1,ally,5,Rally,RallySkill,90,skills/light/v2/Rally.png,Improves attack of an ally by giving them a long and passionate speech
+1013,101,1,enemy,7,Divine Intervention,DivineInterventionSkill,120,skills/light/v2/DivineIntervention.png,A blizzard from above that damages everyone
+1021,102,1,enemy,1,Headbutt,HeadbuttSkill,10,skills/light/v2/Headbutt.png,"Charge to knockout an opponent reducing its defense power"
+1022,102,1,enemy,5,Hammer Time,HammerFrenzySkill,20,skills/light/v2/HammerSmash.png,Chance to knockout multiple opponents
+1023,102,1,enemy,7,Cannonball,CannonballSkill,30,skills/light/v2/CannonBall.png,Massive damage to health and defense power
+1031,103,1,enemy,1,Critical Hit,CriticalHitSkill,10,skills/light/v2/CriticalHit.png,Chance to do double damage on hit
+1032,103,1,enemy,5,Stealth Shot,StealthShotSkill,20,skills/light/v2/StealthShot.png,Lowers attack but chance to avoid counter attack damage
+1033,103,1,enemy,7,Barrage,BarrageSkill,30,skills/light/v2/Barrage.png,Shoots multiple arrows that may do less damage but more chances for double damage
+1041,104,1,enemy,1,Oberhau,NormalAttackSkill,10,skills/light/v2/NormalAttack.png,"Attack from the top known for splitting enemies in half"
+1042,104,1,enemy,5,Empowered Hit,EmpoweredHitSkill,20,skills/light/v2/EmpoweredHit.png,Massive hit at the cost of lower defense. Careful you may also take more damage back
+1043,104,1,enemy,7,Shoulder Charge,ShoulderChargeSkill,30,skills/light/v2/ShoulderCharge.png,A defensive hit that may reduce attack power but keeps you protected
+1051,105,1,enemy,1,Thunderclap,WizardAoeBasicSkill,10,skills/light/v2/ThunderStrike.png,Area of effect damage
+1052,105,1,ally,5,Heal,HealSkill,30,skills/light/v2/Heal.png,Increases health of an ally
+1053,105,1,ally,7,Resurrect,ResurrectSkill,100,skills/light/v2/Resurrect.png,Bring an ally back from the dead
+1061,106,1,enemy,1,Blow,BlowSkill,10,skills/light/v2/Blow.png,"A poor damage attack, almost useless"
+1062,106,1,enemy,5,Entangle,EntangleSkill,30,skills/light/v2/Entangle.png,Chance to completely dismantle enemy attack power
+1063,106,1,ally,7,Protect,ProtectSkill,60,skills/light/v2/Protect.png,Chance to double the defense power of an ally
+2011,201,1,enemy,1,Dragon's Breath,BossBasicSkill,20,skills/darkness/v2/Burn.png,A blast of fire from sword that destroys enemy attack power
+2012,201,1,ally,5,Stare,StareSkill,90,skills/darkness/v2/Stare.png,Improves attack of an ally using fear mongering
+2013,201,1,enemy,7,Hellfire,HellfireSkill,120,skills/darkness/v2/Hellfire.png,Meteor shower that damages everyone
+2021,202,1,enemy,1,Smash,SmashSkill,10,skills/darkness/v2/Smash.png,Stun the enemy reducing their defense power
+2022,202,1,enemy,5,Whirlwind,WhirlwindSkill,20,skills/darkness/v2/Whirlwind.png,Chance to stun multiple enemies
+2023,202,1,enemy,7,Ground Pound,GroundPoundSkill,30,skills/darkness/v2/GroundPound.png,Massive damage to health and defense power
+2031,203,1,enemy,1,Fireball,FireballSkill,10,skills/darkness/v2/Fireball.png,Chance of deep burn that results in twice the damage
+2032,203,1,enemy,5,Lunge,LungeSkill,20,skills/darkness/v2/Lungev2.png,Low damage attack that reduces counter damage by quickly moving away
+2033,203,1,enemy,7,Rain of Fire,RainOfFireSkill,30,skills/darkness/v2/RainOfFire.png,Multiple small shots that each has a chance to burn the enemy
+2041,204,1,enemy,1,Bone Crusher,NormalAttackSkill,10,skills/darkness/v2/NormalAttackv2.png,A devastating hit by the axe known for shattering bones on impact
+2042,204,1,enemy,5,Dual Wield,DualWieldSkill,20,skills/darkness/v2/DualWieldv2.png,Switch over to use two axes to increase damage but may reduce defense
+2043,204,1,enemy,7,Slash,SlashSkill,30,skills/darkness/v2/Slash.png,Quick swing with less damage but keeps you protected
+2051,205,1,enemy,1,Pestilence,WizardAoeBasicSkill,10,skills/darkness/v2/Pestilence.png,An area of effect disease attack
+2052,205,1,ally,5,Heal,HealSkill,30,skills/darkness/v2/Heal.png,Improve health of an ally
+2053,205,1,ally,7,Resurrect,ResurrectSkill,100,skills/darkness/v2/Resurrectv2.png,Revive the dead
+2061,206,1,enemy,1,Shake,ShakeSkill,10,skills/darkness/v2/Shake.png,"A poor damage attack, almost has no effect at all"
+2062,206,1,enemy,5,Grab,GrabSkill,30,skills/darkness/v2/Grab.png,Chance to completely dismantle enemy attack power
+2063,206,1,ally,7,Stow,StowSkill,30,skills/darkness/v2/Stow.png,Chance to double the defense power of an ally
+3011,301,1,enemy,1,Attack37,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3012,301,1,enemy,5,Attack38,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3013,301,1,enemy,7,Attack39,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3021,302,1,enemy,1,Attack40,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3022,302,1,enemy,5,Attack41,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3023,302,1,enemy,7,Attack42,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3031,303,1,enemy,1,Attack43,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3032,303,1,enemy,5,Attack44,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3033,303,1,enemy,7,Attack45,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3041,304,1,enemy,1,Attack46,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3042,304,1,enemy,5,Attack47,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3043,304,1,enemy,7,Attack48,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3051,305,1,enemy,1,Attack49,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3052,305,1,enemy,5,Attack50,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3053,305,1,enemy,7,Attack51,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3061,306,1,enemy,1,Attack52,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3062,306,1,enemy,5,Attack53,NormalAttackSkill,10,themes/machine/skill_normal.png,
+3063,306,1,enemy,7,Attack54,NormalAttackSkill,10,themes/machine/skill_normal.png,

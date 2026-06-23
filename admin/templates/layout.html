@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  {% block head %}
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@0.7.4/dist/tailwind.min.css" rel="stylesheet">
+    <link href="/vendor/fontawesome/css/all.css" rel="stylesheet">
+
+    <title>GoldRush:Battles - {{settings.env|upper}}</title>
+
+    <script>
+      if( '{{settings.env}}' == 'production' && window.location.protocol != 'https:') {
+        location.href = location.href.replace("http://", "https://");
+      }
+    </script>
+
+  </head>
+  {% endblock %}
+
+  <body>
+    <div class="bg-red-lightest container1 mx-auto ">
+        <nav class="flex items-center justify-between flex-wrap bg-teal p-6">
+            <div class="flex items-center flex-no-shrink text-white mr-6">
+                {% block navbar %}
+                <a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+                  <span class="text-4xl">GoldRush Battles</span>
+                </a>
+                {% endblock %}  
+            </div>
+            <div class="flex items-center flex-no-shrink text-white mr-6">
+                {{ settings.env|upper }}
+            </div>
+        </nav>
+      </div>
+    
+    <div class="bg-blue-lightest min-h-screen container1 mx-auto ">
+      {% block content %}
+      <!-- content goes here -->
+      {% endblock %}
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" type="text/javascript" defer="defer"></script>
+    <script src="/js/script.js" type="text/javascript" defer="defer"></script>
+  </body>
+
+</html>

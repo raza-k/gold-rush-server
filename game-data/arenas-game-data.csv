@@ -1,0 +1,11 @@
+id,name,trophies,reward,battle_cost
+1,Sparring Halls,0,0,99
+2,The Wall,100,500,199
+3,Warm Springs,300,1000,299
+4,Wind River,600,2000,399
+5,Rocky Plateau,800,3500,499
+6,The Jungle,1000,7000,599
+7,Frozen Lake,1200,12500,699
+8,Endless Mountains,1400,25000,799
+9,Valley of Doom,1600,50000,899
+10,Depths of Hell,2000,100000,999

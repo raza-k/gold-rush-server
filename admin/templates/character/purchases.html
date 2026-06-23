@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Purchases for Character #{{character.id}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.detail', {'id': character.id}) }}"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="bg-white shadow-md rounded my-6">
+        <table class="text-left w-full border-collapse">
+            <thead>
+            <tr>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">DATE</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">BUNDLE</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">GOLD</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">GEMS</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">RECEIPT</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for purchase in purchases %}
+            <tr class="hover:bg-grey-lighter">
+                <td class="py-4 px-6 border-b border-grey-light">{{ purchase.id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ character.created_at|date("m/d/Y h:i:s") }}</td>
+                <td class="py-4 px-6 border-b border-grey-light capitalize">{{ bundleInfo[purchase.bundle_id].title }}</td>
+                <td class="py-4 px-6 border-b border-grey-light capitalize">{{ bundleInfo[purchase.bundle_id].reward_gold }}</td>
+                <td class="py-4 px-6 border-b border-grey-light capitalize">{{ bundleInfo[purchase.bundle_id].reward_gems }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ purchase.receipt }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+id,priority,enabled,title,label,key,type,cost,reward_gems,reward_gold,limit,image,expires,start_date,end_date
+10001,1100,1,Limited Time Offer,Best Value,grb_stater_799,PROMO,799,10000,20000,1,shop/sale_799.png,604800,0,0
+20001,1000,1,Explorer Pack,,grb_gems_199,IAP,199,2000,4000,0,shop/jewel_icon_v2.png,0,0,0
+20002,900,1,Adventurer Pack,,grb_gems_499,IAP,499,5000,10000,0,shop/jewel_icon_v2.png,0,0,0
+20003,800,1,Invader Pack,Most Popular,grb_gems_999,IAP,999,10000,20000,0,shop/jewel_icon_v2.png,0,0,0
+20004,700,1,Conqueror Pack,,grb_gems_2999,IAP,2999,30000,60000,0,shop/jewel_icon_v2.png,0,0,0
+20005,600,1,Overlord Pack,,grb_gems_9999,IAP,9999,100000,200000,0,shop/jewel_icon_v2.png,0,0,0
+30001,500,1,Gold Purse,,,SHOP,500,0,1000,0,shop/coin_icon.png,0,0,0
+30002,400,1,Gold Bucket,,,SHOP,5000,0,10000,0,shop/coin_icon.png,0,0,0
+30003,300,1,Gold Wagon,,,SHOP,50000,0,100000,0,shop/coin_icon.png,0,0,0
+30004,200,1,Gold Mine,,,SHOP,250000,0,500000,0,shop/coin_icon.png,0,0,0
+30005,100,1,Gold Mountain,,,SHOP,500000,0,1000000,0,shop/coin_icon.png,0,0,0

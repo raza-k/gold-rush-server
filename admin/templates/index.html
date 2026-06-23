@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+    
+        {% if msg %}
+        <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+            <span class="block sm:inline">{{msg}}</span>
+        </div>
+        {% endif %}
+    
+        <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="{{path_for('game-data.index')}}">
+            <div class="px-8 py-6">
+              <div class="text-center font-bold text-5xl text-purple-dark hover:text-purple-darker mb-2"><i class="fal fa-cogs"></i></div>
+              <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">GameData</div>
+            </div>
+        </div>
+    
+        <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="{{path_for('player.index')}}">
+            <div class="px-8 py-6">
+              <div class="text-center font-bold text-5xl text-orange-dark hover:text-orange-darker mb-2"><i class="far fa-users"></i></div>
+              <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Players</div>
+            </div>
+        </div>
+    
+        <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="{{path_for('leaderboards.index')}}">
+            <div class="px-8 py-6">
+              <div class="text-center font-bold text-5xl text-red hover:text-red-dark mb-2">
+                  <i class="fas fa-trophy-alt"></i>
+              </div>
+              <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">&nbsp;Arenas&nbsp;</div>
+            </div>
+        </div>
+            
+        <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="{{path_for('support.index')}}">
+            <div class="px-8 py-6">
+              <div class="text-center font-bold text-5xl text-blue hover:text-blue-dark mb-2"><i class="far fa-phone"></i></div>
+              <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Support</div>
+            </div>
+        </div>
+    
+    </div>
+{% endblock %}

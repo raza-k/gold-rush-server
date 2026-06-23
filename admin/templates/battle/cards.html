@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Battles Cards for Battle #{{battleId}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('battle.detail', {'id': characterId, 'bid': battleId}) }}"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="bg-white shadow-md rounded my-6">
+        <table class="text-left w-full border-collapse">
+            <thead>
+            <tr>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">CHARACTER ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">SLOT</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">CARD</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">FACTION</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">PLAYER CARD</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">TIER</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">LEVEL</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">XP</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">WINS</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">LOSSES</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">HEALTH</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ATTACK</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">DEFENSE</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">TIMEOUT</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">EFFECTS</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for battleCard in battleCards %}
+            <tr class="hover:bg-grey-lighter">
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.character_id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.slot }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ gamedataCards[battleCard.card_id].name }}</td>
+                <td class="py-4 px-6 border-b border-grey-light capitalize">{{ gamedataFactions[battleCard.faction_id].name }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.player_card_id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.tier_id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.level }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.xp }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.wins }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.losses }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.health }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.attack }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.defense }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.timeout }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battleCard.effects|json_encode() }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Player #{{player.id}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.index', {'id': player.id}) }}"><i class="fal fa-users-crown"></i> Characters <span class="rounded-full bg-grey-light uppercase px-2 py-1 text-xs font-bold mr-3"> {{ player.cc}}</span></a>
+        <a class="bg-orange-light hover:bg-red text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('player.reset', {'id': player.id}) }}"><i class="far fa-trash-alt"></i> Reset</a>
+    </div>
+    <div class="bg-white shadow-md p-6">
+        <form class="w-full max-w-md" method="post">
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-name">
+                        Player Name
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-name" name="name" type="text" placeholder="Name" value="{{ player.name }}">
+                </div>
+                <div class="w-full md:w-1/2 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-email">
+                        Email
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-email" name="email"  type="text" placeholder="Email" value="{{player.getEmail()}}">
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-created">
+                        Created
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-created" type="text" placeholder="Created On" value="{{ player.created_at|date('m/d/Y H:i:s')}}">
+                </div>
+                <div class="w-full md:w-1/2 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-last-login">
+                        Last Login
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-last-login" type="text" placeholder="Last Login" value="{{player.last_login|date('m/d/Y H:i:s')}}">
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-device-id">
+                        Device ID
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-device-id" name="deviceId" type="text" placeholder="Device ID" value="{{ player.device_id }}">
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-user-agent">
+                        User Agent
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-user-agent" name="userAgent" type="text" placeholder="User Agent" value="{{ player.user_agent }}" readonly>
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-gems">
+                        Gems
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-gems" name="gems" type="text" placeholder="Gems" value="{{ player.gems }}">
+                </div>
+                <div class="w-full md:w-1/2 px-3">
+                    <label class="block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" for="player-spend">
+                        Spend
+                    </label>
+                    <input class="appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-grey" id="player-spend" name="spend"  type="text" placeholder="Spend" value="{{player.spend}}">
+                </div>
+            </div>
+            <div class="flex flex-wrap  -mx-3 mb-6">
+                <div class="w-full px-3 mb-1 md:mb-0">
+                    <button class="bg-blue hover:bg-blue-dark text-white font-bold py-2 px-4 rounded" type="submit">Save</button>
+                    <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('player.index') }}">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

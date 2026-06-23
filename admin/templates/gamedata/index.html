@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+  <span class="text-4xl">Game Data</span>
+</a>
+{% endblock %}  
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/config">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-purple-dark hover:text-purple-darker mb-2"><i class="fal fa-cogs"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Config</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/factions">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-yellow-dark hover:text-yellow-darker mb-2"><i class="fal fa-users-crown"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Factions</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/cards">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-orange-dark hover:text-orange-darker mb-2"><i class="far fa-club"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Cards</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/tiers">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-green hover:text-green-dark mb-2"><i class="far fa-trophy-alt"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Tiers</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/skills">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-indigo hover:text-indigo-dark mb-2"><i class="far fa-user-ninja"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Skills</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/themes">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-green hover:text-indigo-dark mb-2"><i class="fal fa-image"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Themes</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/seasons">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-pink hover:text-pink-dark mb-2"><i class="fas fa-calendar-alt"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Seasons</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/arenas">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-red hover:text-red-dark mb-2"><i class="fas fa-trophy-alt"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Arenas</div>
+        </div>
+    </div>
+
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="/game-data/shop-bundles">
+        <div class="px-8 py-6">
+          <div class="text-center font-bold text-5xl text-red hover:text-red-dark mb-2"><i class="far fa-shopping-cart"></i></div>
+          <div class="font-bold text-xl text-grey-darker hover:text-black mb-2">Shop</div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

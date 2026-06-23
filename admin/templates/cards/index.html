@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Cards for Character #{{characterId}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.detail', {'id': characterId}) }}"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="bg-white shadow-md rounded my-6">
+        <table class="text-left w-full border-collapse">
+            <thead>
+            <tr>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">CARD</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">TIER ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">LEVEL</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">XP</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">WINS</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">LOSSES</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">UPDATED</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for card in cards %}
+                <tr class="hover:bg-grey-lighter clickable" data-url="{{path_for('cards.detail', {'id': card.id}) }}">
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.id }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ gamedataCards[card.card_id].name }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.tier_id }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.level }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.xp }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.wins }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.losses }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ card.updated_at|date("m/d/Y h:i:s") }}</td>
+                    {% if msg.expires %}
+                        {{ msg.expires|date("m/d/Y h:i:s") }}
+                    {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

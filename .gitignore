@@ -1,0 +1,10 @@
+/logs/*
+!/logs/README.md
+.idea/
+/api/logs/
+/admin/logs/
+/docs/static/*
+/container/nginx/htpasswd/admin.htpasswd
+/container/nginx/htpasswd/docs.htpasswd
+data/
+vendor/

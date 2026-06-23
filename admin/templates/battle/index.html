@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Battles for Character #{{characterId}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.detail', {'id': characterId}) }}"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="bg-white shadow-md rounded my-6">
+        <table class="text-left w-full border-collapse">
+            <thead>
+            <tr>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ATTACKER CHARACTER ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">DEFENDER CHARACTER ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">STATUS</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">RESULT</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">CREATED</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">UPDATED</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ENDS</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for battle in battles %}
+            <tr class="hover:bg-grey-lighter clickable" data-url="{{path_for('battle.detail', {'id': characterId,'bid': battle.id}) }}">
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.attacker_id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.defender_id }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.status }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.result }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.created_at|date("m/d/Y h:i:s") }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.updated_at|date("m/d/Y h:i:s") }}</td>
+                <td class="py-4 px-6 border-b border-grey-light">{{ battle.ends_at|date("m/d/Y h:i:s") }}</td>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

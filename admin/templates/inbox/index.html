@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Inbox for Character #{{characterId}}</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('character.detail', {'id': characterId}) }}"><i class="fas fa-arrow-left"></i> Back</a>
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('inbox.create', {'id': characterId}) }}"><i class="far fa-envelope"></i> New Message</a>
+        <a class="bg-white hover:bg-grey-light text-black py-2 px-4 border border-grey rounded no-underline hover:no-underline visited:text-black" href="{{ path_for('inbox.reset-daily', {'id': characterId}) }}"><i class="fas fa-retweet"></i> Reset Daily ({{ collect }})</a>
+    </div>
+
+    <div class="bg-white shadow-md rounded my-6">
+        <table class="text-left w-full border-collapse">
+            <thead>
+            <tr>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">SENT</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">SUBJECT</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ACTION</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">EXPIRES</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for msg in inbox %}
+                <tr class="{% if msg.read == 0 %} bg-grey-lighter {% endif %} hover:bg-grey-lighter clickable" data-url="{{path_for('inbox.detail', {'id': msg.id}) }}">
+                    <td class="py-4 px-6 border-b border-grey-light">{{ msg.id }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ msg.created_at|date("m/d/Y h:i:s") }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ msg.subject }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ msg.action }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">
+                    {% if msg.expires %}
+                        {{ msg.expires|date("m/d/Y h:i:s") }}
+                    {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

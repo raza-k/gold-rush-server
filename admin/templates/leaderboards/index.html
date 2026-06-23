@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    {% for arena in arenas %}
+    {% if arena.id > 1 %}
+    <div class="max-w-xs m-2 inline-block rounded overflow-hidden shadow-lg clickable" data-url="{{path_for('leaderboards.detail', {year: year, seasonId: seasonId, arenaId: arena.id})}}">
+        <div class="px-8 py-6">
+            <div class="text-center font-bold text-5xl text-red hover:text-red-dark mb-2">
+                <i class="fas fa-trophy-alt"></i>
+            </div>
+            <div class="font-bold text-center text-xl text-grey-darker hover:text-black mb-2">{{arena.name}}</div>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+</div>
+{% endblock %}

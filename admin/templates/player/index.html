@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block navbar %}
+<a class="no-underline hover:no-underline text-white visited:text-white text-lg" href="/">
+    <span class="text-4xl">Players</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="px-4 py-2 m-1">
+
+    {% if msg %}
+    <div class="bg-orange-lightest border-l-4 border-orange text-orange-dark p-4 shadow" role="alert">
+        <span class="block sm:inline">{{msg}}</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-grey-lightest shadow-md p-6">
+        <form class="w-full max-w-sm" action="{{ path_for('player.search') }}" method="post">
+            <div class="flex items-center border-b border-b-2 border-teal py-2">
+                <input class="appearance-none bg-transparent border-none w-full text-grey-darker mr-3 py-1 px-2 leading-tight focus:outline-none" type="text" name="query" placeholder="Player or Device ID" aria-label="Search" value="{{query}}">
+                <button class="flex-no-shrink bg-teal hover:bg-teal-dark border-teal hover:border-teal-dark text-sm border-4 text-white py-1 px-2 rounded" type="submit">
+                    Search
+                </button>
+                {% if searched %}
+                <a class="text-black py-2 px-4 no-underline hover:no-underline visited:text-black" href="{{ path_for('player.index') }}">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+    <div class="bg-white shadow-md  p-6">
+        <table class="text-left w-full border-collapse">
+            <thead>
+            <tr>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">ID</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">NAME</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">GEMS</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">SPEND</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">USER_AGENT</th>
+                <th class="py-4 px-6 bg-grey-lightest font-bold uppercase text-sm text-grey-dark border-b border-grey-light">LAST LOGIN</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for player in players %}
+                <tr class="hover:bg-grey-lighter clickable" data-url="/player/detail/{{player.id}}">
+                    <td class="py-4 px-6 border-b border-grey-light">{{ player.id }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ player.name }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ player.gems }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ player.spend }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ player.user_agent }}</td>
+                    <td class="py-4 px-6 border-b border-grey-light">{{ player.last_login|date("m/d/Y h:i:s") }} UTC</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

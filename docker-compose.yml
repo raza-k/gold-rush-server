@@ -1,0 +1,38 @@
+version: '3'
+services:
+  app:
+    build: .
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./api:/app/api
+      - ./admin:/app/admin
+      - ./docs:/app/docs
+      - ./schema:/app/schema
+      - ./src:/app/src
+      - ./nginx:/app/nginx
+      - ./game-data:/app/game-data
+      - ./vendor:/app/vendor
+    links:
+      - db
+      - redis
+    environment:
+      - APP_ENV=local
+
+  db:
+    image: mysql
+    command: --default-authentication-plugin=mysql_native_password --log_output=FILE --general_log=OFF
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: goldrushdb
+      MYSQL_USER: goldrush
+      MYSQL_PASSWORD: goldrush
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+
+  redis:
+    image: redis:5.0.6
+    volumes:
+      - ./data/redis
